@@ -41,6 +41,23 @@ test_that("glimpse(width = Inf) raises legible error", {
   )
 })
 
+test_that("glimpse can print aligned column numbers within the output width", {
+  columns <- seq_len(101L)
+  df <- as.data.frame(
+    set_names(rep(list(1:20), length(columns)), paste0("v", columns))
+  )
+  plain <- capture_output_lines(glimpse(df, width = 25))
+  numbered <- capture_output_lines(glimpse(df, width = 25, column_numbers = TRUE))
+
+  expect_identical(numbered[1:2], plain[1:2])
+  expect_identical(substr(numbered[-(1:2)], 1, 4), sprintf("%3d ", columns))
+  expect_true(all(get_extent(numbered) <= 25))
+  expect_identical(
+    capture_output_lines(glimpse(df, width = 25, column_numbers = NULL)),
+    plain
+  )
+})
+
 test_that("glimpse calls tbl_sum() (#550)", {
   skip_if(!l10n_info()$`UTF-8`) # capture_output_lines() forces native encoding
 
