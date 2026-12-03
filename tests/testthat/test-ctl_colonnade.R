@@ -238,3 +238,56 @@ test_that("focus columns", {
     tbl_format_setup(x[2:1], width = 10, focus = c("a", "b"))
   })
 })
+
+test_that("focus columns that do not fit are reported in the footer", {
+  local_options(width = 80)
+  x <- new_tbl(list(
+    tiny = 7:8,
+    spatial_context = new_tbl(list(
+      x_coordinate = c(151.5, 132.25),
+      y_coordinate = c(18.125, 19.5)
+    )),
+    marker = c("ridge", "trail"),
+    count = 3:4
+  ))
+
+  narrow <- tbl_format_setup(x, width = 20, focus = "spatial_context")
+  expect_identical(
+    strsplit(trimws(narrow$body[[1]]), " +")[[1]],
+    c("tiny", "marker", "count")
+  )
+  expect_identical(narrow$extra_cols, list(spatial_context = x$spatial_context))
+
+  x_focused <- structure(x, pillar_focus = "spatial_context")
+  expect_match(
+    paste(format(x_focused, width = 20), collapse = "\n"),
+    "tiny +marker +count"
+  )
+
+  partial <- tbl_format_setup(
+    x,
+    width = 26,
+    focus = c("spatial_context", "count")
+  )
+  expect_match(partial$body[[1]], "spatial_context\\$x_")
+  expect_identical(
+    partial$extra_cols[["spatial_context$y_coordinate"]],
+    x$spatial_context$y_coordinate
+  )
+  expect_identical(partial$extra_cols[["count"]], x$count)
+})
+
+test_that("packed focus columns retain each omitted sub-column", {
+  local_options(width = 80)
+  x <- new_tbl(list(
+    left = 1:2,
+    detail = new_tbl(list(x = 1:2, y = 3:4, z = 5:6)),
+    middle = 7:8,
+    other = new_tbl(list(altitude = 900:901, latitude = 43:44)),
+    tail = 6:7
+  ))
+
+  setup <- tbl_format_setup(x, width = 32, focus = c("detail", "other"))
+  expect_identical(setup$extra_cols[["detail$z"]], x$detail$z)
+  expect_identical(setup$extra_cols[["other$latitude"]], x$other$latitude)
+})
