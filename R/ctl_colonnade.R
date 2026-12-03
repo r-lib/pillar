@@ -204,7 +204,7 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
 
   focus_formatted_list <- list()
   focus_top_level_end_idx <- integer()
-  focus_extra_cols <- list()
+  focus_extra_cols <- vector("list", length(focus))
 
   on_focus_pillar <- function(formatted) {
     # message("pillar()")
@@ -218,17 +218,14 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
   }
 
   on_focus_extra_cols <- function(x, title, cols) {
-    # message("extra_cols()")
-    # print(title)
-    # print(cols)
-    new_extra_cols <- data_frame(x = list(x), title = list(title), cols = list(cols))
-    n_focus_formatted_list <- length(focus_formatted_list)
-
-    if (n_focus_formatted_list <= length(focus_extra_cols)) {
-      focus_extra_cols[[n_focus_formatted_list]] <<- vec_rbind(focus_extra_cols[[n_focus_formatted_list]], new_extra_cols)
-    } else {
-      focus_extra_cols[[n_focus_formatted_list]] <<- new_extra_cols
+    # Top-level columns that do not fit are emitted separately below.
+    if (is.null(title)) {
+      return()
     }
+
+    col <- length(focus_top_level_end_idx) + 1L
+    new_extra_cols <- data_frame(x = list(x), title = list(title), cols = list(cols))
+    focus_extra_cols[[col]] <<- vec_rbind(focus_extra_cols[[col]], new_extra_cols)
   }
 
   cb_focus <- new_emit_pillars_callbacks(
@@ -245,9 +242,6 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
   # Side effect: populates focus_formatted_list and focus_extra_cols
   do_emit_pillars(x[focus], tier_widths, cb_focus, is_focus = TRUE)
 
-  # Can't show focus pillars that don't fit,
-  # but need to iterate to emit extra columns in the correct order
-  length(focus_extra_cols) <- length(focus)
   n_focus_shown <- length(focus_top_level_end_idx)
 
   before_start_idx <- vec_lag(focus + 1L, default = 1L)
@@ -266,6 +260,15 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
   rev_before <- rev[focus_top_level_start_idx, ]
   stopifnot(nrow(rev_before) == n_focus_shown)
 
+  # An omitted focus column reserves no space in the remaining tiers.
+  n_focus_omitted <- length(focus) - n_focus_shown
+  last_tier <- length(tier_widths)
+  before_tier <- c(rev_before$tier, rep.int(last_tier, n_focus_omitted))
+  before_offset <- c(
+    rev_before$offset_before,
+    rep.int(tier_widths[[last_tier]], n_focus_omitted)
+  )
+
   # This indicates how far the current focus column (with all sub-pillars) can extend.
   # We use it for convenience to use the same logic as do_emit_pillars().
   rev_after <- rev[focus_top_level_end_idx, ]
@@ -275,6 +278,10 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
   tier_pos <- 1L
 
   for (col in seq_along(focus)) {
+    if (col > n_focus_shown) {
+      emit_extra_cols(names(x)[[focus[[col]]]], x, NULL, cb)
+    }
+
     # Emit extra columns for focus pillars before processing non-focus pillars,
     # to keep extra columns in order between focus and non-focus pillars:
     my_extra_cols <- focus_extra_cols[[col]]
@@ -293,7 +300,7 @@ do_emit_focus_pillars <- function(x, tier_widths, cb, focus) {
     if (start <= end) {
       sub_tier_widths <- compute_sub_tier_widths(
         tier_widths, x_pos, tier_pos,
-        rev_before$offset_before[[col]], rev_before$tier[[col]]
+        before_offset[[col]], before_tier[[col]]
       )
 
       adv <- advance_emit_pillars(x_pos, tier_pos, x[seq2(start, end)], sub_tier_widths, cb)
