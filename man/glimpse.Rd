@@ -2,9 +2,15 @@
 % Please edit documentation in R/glimpse.R
 \name{glimpse}
 \alias{glimpse}
+\alias{glimpse.tbl}
+\alias{glimpse.data.frame}
 \title{Get a glimpse of your data}
 \usage{
 glimpse(x, width = NULL, ...)
+
+\method{glimpse}{tbl}(x, width = NULL, ..., column_numbers = NULL)
+
+\method{glimpse}{data.frame}(x, width = NULL, ..., column_numbers = NULL)
 }
 \arguments{
 \item{x}{An object to glimpse at.}
@@ -12,7 +18,10 @@ glimpse(x, width = NULL, ...)
 \item{width}{Width of output: defaults to the setting of the \code{width} \link[=pillar_options]{option} (if finite)
 or the width of the console.}
 
-\item{...}{Unused, for extensibility.}
+\item{...}{Arguments passed to methods.}
+
+\item{column_numbers}{Set to \code{TRUE} to display one-based column numbers for
+tibbles and data frames. The default is \code{NULL}, which omits column numbers.}
 }
 \value{
 x original x is (invisibly) returned,
@@ -36,6 +45,7 @@ and a default method that calls \code{\link[=str]{str()}}.
 
 \examples{
 glimpse(mtcars)
+glimpse(mtcars, column_numbers = TRUE)
 
 \dontshow{if (rlang::is_installed("nycflights13")) withAutoprint(\{ # examplesIf}
 glimpse(nycflights13::flights)

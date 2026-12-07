@@ -17,12 +17,13 @@
 #' @param x An object to glimpse at.
 #' @param width Width of output: defaults to the setting of the `width` [option][pillar_options] (if finite)
 #'   or the width of the console.
-#' @param ... Unused, for extensibility.
+#' @param ... Arguments passed to methods.
 #' @return x original x is (invisibly) returned,
 #'   allowing `glimpse()` to be used within a data pipe line.
 #' @export
 #' @examples
 #' glimpse(mtcars)
+#' glimpse(mtcars, column_numbers = TRUE)
 #'
 #' @examplesIf rlang::is_installed("nycflights13")
 #' glimpse(nycflights13::flights)
@@ -31,8 +32,11 @@ glimpse <- function(x, width = NULL, ...) {
   UseMethod("glimpse")
 }
 
+#' @rdname glimpse
+#' @param column_numbers Set to `TRUE` to display one-based column numbers for
+#'   tibbles and data frames. The default is `NULL`, which omits column numbers.
 #' @export
-glimpse.tbl <- function(x, width = NULL, ...) {
+glimpse.tbl <- function(x, width = NULL, ..., column_numbers = NULL) {
   if (!is.null(width) && !is.finite(width)) {
     abort("`width` must be finite.")
   }
@@ -66,7 +70,12 @@ glimpse.tbl <- function(x, width = NULL, ...) {
 
   var_types <- map_chr(map(df, new_pillar_type), format)
   ticked_names <- format(new_pillar_title(tick_if_needed(names(df))))
-  var_names <- paste0("$ ", align(ticked_names), " ", var_types, " ")
+  column_prefix <- if (isTRUE(column_numbers)) {
+    format(seq_along(df), scientific = FALSE)
+  } else {
+    "$"
+  }
+  var_names <- paste0(column_prefix, " ", align(ticked_names), " ", var_types, " ")
 
   # for some reason the offset was -2 in tibble but is now -1
   # so that the desired width is obtained
@@ -78,6 +87,7 @@ glimpse.tbl <- function(x, width = NULL, ...) {
   invisible(x)
 }
 
+#' @rdname glimpse
 #' @export
 glimpse.data.frame <- glimpse.tbl
 
