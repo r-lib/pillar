@@ -1,5 +1,120 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# pillar 1.11.1.9036
+
+## Features
+
+### ci
+
+- Delete a PR's head branch once the PR is closed (https://github.com/cynkra/cynkratemplate/issues/169).
+
+  From https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/79f2ea368f77e8fe8b35dcf5418522821ad5d476
+
+### ci
+
+- Build the source tarball once per check run, check that file, and upload it (https://github.com/cynkra/cynkratemplate/issues/162).
+
+  From https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/86dfbfaa948540cf721a9afb88804373b3d62949
+
+### ci
+
+- Render the README by default, with `false` to opt out (https://github.com/cynkra/cynkratemplate/issues/153).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/0a2b8d30673cb64a20f414ac1dbe30080f434581
+
+## Chore
+
+- Declare every vignette builder in DESCRIPTION.
+
+  - chore: Tidy DESCRIPTION with usethis::use_tidy_description()
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  - chore: Declare every vignette builder in DESCRIPTION
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+- Tidy DESCRIPTION with usethis::use_tidy_description().
+
+  Claude-Session: https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X
+
+  Staged-in: https://github.com/krlmlr/pillar/pull/30
+
+## Continuous integration
+
+- Accept snapshots even when the package masks base functions (https://github.com/cynkra/cynkratemplate/issues/174).
+
+  From https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/cc070d476aee68e1a6f668d63c8975db8a749247
+
+- Remove reverse dependencies recursively before checking (https://github.com/cynkra/cynkratemplate/issues/173).
+
+  From https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/bd9840ee82f311b3751a74935fcf23436fe292ab
+
+- Move the common actions to their latest major versions (https://github.com/cynkra/cynkratemplate/issues/171).
+
+  From https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/a25d208ddda45176fc47176f521fccb33ce4b19d
+
+- Call the shared tarball actions at `@main` (https://github.com/cynkra/cynkratemplate/issues/167).
+
+  From https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/f546c4b158fd043c53023fa4b4ecbe282e40848a
+
+- Skip checks for documentation-only pull requests (https://github.com/cynkra/cynkratemplate/issues/101).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/37e265b7d65be89210ad52f6bcd68449e339cf2e
+
+- Check pull requests against release branches (https://github.com/cynkra/cynkratemplate/issues/163).
+
+  From https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4.
+
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq
+  Staged-in: https://github.com/krlmlr/pillar/commit/86dea9b47708029f42cb52270ae79bece01fecb3
+
+## Uncategorized
+
+- Test: Snapshot updates for rcc-full ({"os":"ubuntu-26.04","r":"devel","http-user-agent":"release"}).
+
+- \[create-pull-request\] automated change.
+
+- Test: Skip `str()` snapshots on R \< 4.7.0.
+
+- \[create-pull-request\] automated change.
+
+
 # pillar 1.11.1.9035
 
 ## Chore
