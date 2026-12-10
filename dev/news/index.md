@@ -1,5 +1,35 @@
 # Changelog
 
+## pillar 1.11.1.9035
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#889](https://github.com/r-lib/pillar/issues/889)).
+
+## pillar 1.11.1.9034
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#884](https://github.com/r-lib/pillar/issues/884)).
+
+## pillar 1.11.1.9033
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#883](https://github.com/r-lib/pillar/issues/883)).
+
+### Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+### Uncategorized
+
+- Feat(ci): Render `README.md` and `index.md` in CI
+  (cynkra/cynkratemplate#118).
+
 ## pillar 1.11.1.9032
 
 ### Documentation
